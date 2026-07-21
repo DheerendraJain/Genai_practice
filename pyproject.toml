@@ -3,20 +3,26 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "genai-practice"
-version = "0.1.0"
-description = "A minimal FastAPI health-check application."
-requires-python = ">=3.9"
+name = "bank-annual-report-rag"
+version = "0.2.0"
+description = "Evidence-grounded Streamlit RAG for SBI, ICICI Bank, and HDFC Bank annual reports."
+requires-python = ">=3.10,<3.15"
 dependencies = [
+    "chromadb>=0.6,<2",
     "fastapi>=0.115,<1",
+    "openai>=1.60,<3",
+    "pypdf>=5,<7",
+    "python-dotenv>=1,<2",
+    "streamlit>=1.41,<2",
+    "tiktoken>=0.8,<1",
     "uvicorn[standard]>=0.30,<1",
 ]
 
 [project.optional-dependencies]
-test = [
-    "httpx>=0.27,<1",
-    "pytest>=8,<9",
-]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+bank-rag-index = "app.indexer:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
